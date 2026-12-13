@@ -59,8 +59,8 @@ var context;
 var smoke_1 = new ParticleEmitter();
 var smoke_2 = new ParticleEmitter();
 var smoke_3 = new ParticleEmitter();
-var CANVAS_WIDTH = 500;
-var CANVAS_HEIGHT = 400;
+var CANVAS_WIDTH = window.innerWidth;
+var CANVAS_HEIGHT = window.innerHeight;
 var dirtyLeft = 0;
 var dirtyTop = 0;
 var dirtyRight = CANVAS_WIDTH;
@@ -83,6 +83,7 @@ init();
 
 function init() {
     var canvas = $('#smoke').get(0);
+document.body.appendChild(canvas);
     if (canvas.getContext) {
         context = canvas.getContext('2d');
     } else {
@@ -293,3 +294,29 @@ function render() {
   
     requestAnimFrame(render);
 }
+// Scale the logo stage to fit the screen and keep the smoke full-screen
+function fitStage() {
+    var stage = document.getElementById('breakingbad');
+    var scale = Math.min(window.innerWidth / 546, window.innerHeight / 400);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+}
+
+function resizeSmoke() {
+    var canvas = document.getElementById('smoke');
+    CANVAS_WIDTH = window.innerWidth;
+    CANVAS_HEIGHT = window.innerHeight;
+    canvas.width = CANVAS_WIDTH;
+    canvas.height = CANVAS_HEIGHT;
+    smoke_1.m_x = CANVAS_WIDTH * .142;
+    smoke_1.m_y = CANVAS_HEIGHT * .631;
+    smoke_2.m_x = CANVAS_WIDTH * .322;
+    smoke_2.m_y = CANVAS_HEIGHT * .753;
+    smoke_3.m_x = CANVAS_WIDTH * .222;
+    smoke_3.m_y = CANVAS_HEIGHT * .553;
+}
+
+window.addEventListener('resize', function() {
+    fitStage();
+    resizeSmoke();
+});
+fitStage();
