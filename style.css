@@ -208,3 +208,41 @@ audio {
 #player svg[role="playing"] {
   display: none;
 }
+/* Full-screen fit: background fills the screen, logo scales to fit */
+html,
+body {
+  height: 100dvh;
+}
+
+body {
+  background: #15220c;
+}
+
+.wrapper {
+  position: fixed;
+  inset: 0;
+  -moz-transform: none;
+  -ms-transform: none;
+  -webkit-transform: none;
+  transform: none;
+  z-index: 1;
+}
+
+#breakingbad {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: none;
+}
+
+#breakingbad:after {
+  display: none;
+}
+
+#smoke {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 0;
+}
